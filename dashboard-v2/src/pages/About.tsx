@@ -14,10 +14,10 @@ export default function About() {
       <div className="flex flex-col items-start gap-8 sm:flex-row sm:items-center sm:gap-10">
         <img
           src={portrait}
-          alt="Fernando Brandao"
-          width={224}
-          height={224}
-          className="h-44 w-44 shrink-0 rounded-2xl object-cover object-top ring-2 ring-primary sm:h-56 sm:w-56"
+          alt="Fernando Brandao working at his desktop"
+          width={1200}
+          height={1060}
+          className="h-auto w-72 max-w-full shrink-0 rounded-2xl ring-2 ring-primary sm:w-96"
         />
         <div>
           <p className="eyebrow text-primary">About</p>
