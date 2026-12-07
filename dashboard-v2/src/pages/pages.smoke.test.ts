@@ -29,6 +29,25 @@ describe('page copy smoke', () => {
     assert.doesNotMatch(src, /fwbAvatar/)
   })
 
+  it('about lists publications under the bio, linked with noopener', () => {
+    const about = readFileSync(join(dir, 'About.tsx'), 'utf8')
+    assert.match(about, /import \{ publications \} from '\.\.\/data\/publications'/)
+    assert.match(about, />Publications</)
+    assert.match(about, /rel="noopener noreferrer"/)
+    assert.ok(about.indexOf('profile.summary.map') < about.indexOf('>Publications<'))
+    assert.ok(about.indexOf('>Publications<') < about.indexOf('>Experience<'))
+    const data = readFileSync(join(dir, '../data/publications.ts'), 'utf8')
+    assert.match(data, /title: 'A IA escreve o código; a responsabilidade continua sendo nossa'/)
+    assert.match(data, /gloss: 'AI writes the code; the responsibility remains ours'/)
+    assert.match(data, /outlet: 'Folha de Londrina'/)
+    assert.match(data, /isoDate: '2026-12-04'/)
+    assert.match(
+      data,
+      /url: 'https:\/\/www\.folhadelondrina\.com\.br\/geral\/a-ia-escreve-o-codigo-a-responsabilidade-continua-sendo-nossa-3330027e\.html'/,
+    )
+    assert.doesNotMatch(data, /O que não muda/)
+  })
+
   it('space RAG architecture lists ask() and the eight gates', () => {
     const src = readFileSync(join(dir, '../demos/SpaceRagArchitecture.tsx'), 'utf8')
     assert.match(src, /Chatbot\.ask/)

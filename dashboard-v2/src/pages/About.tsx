@@ -1,6 +1,7 @@
 import portrait from '../assets/fwbPortrait.jpg'
 import { categories, projects } from '../data/projects'
 import { education, experience, profile, skillGroups } from '../data/about'
+import { publications } from '../data/publications'
 
 function SectionTitle({ children }: { children: string }) {
   return (
@@ -78,6 +79,43 @@ export default function About() {
           to its source so you can see how it&apos;s put together.
         </p>
       </div>
+
+      {publications.length > 0 && (
+        <div className="mt-16">
+          <SectionTitle>Publications</SectionTitle>
+          <ul className="mt-8 grid gap-4">
+            {publications.map((item) => (
+              <li key={item.url} className="glass rounded-lg p-5 sm:p-6">
+                <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-faint">
+                  <span className="font-semibold text-primary">
+                    {item.outlet}
+                    {item.section ? ` · ${item.section}` : ''}
+                  </span>
+                  <span aria-hidden>·</span>
+                  <time dateTime={item.isoDate}>{item.date}</time>
+                </p>
+                <h3 className="mt-2 font-display text-lg font-bold text-text">
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-start gap-1.5 text-text no-underline transition-colors hover:text-primary"
+                  >
+                    <span lang={item.titleLang}>{item.title}</span>
+                    <span className="material-symbols-rounded mt-1 text-[18px] text-primary" aria-hidden>
+                      north_east
+                    </span>
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </h3>
+                {item.gloss && <p className="mt-1 text-sm italic text-muted">{item.gloss}</p>}
+                <p className="mt-3 text-sm leading-relaxed text-muted">{item.description}</p>
+                <p className="mt-3 text-sm text-faint">By {item.byline}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <div className="mt-16">
         <SectionTitle>Experience</SectionTitle>
