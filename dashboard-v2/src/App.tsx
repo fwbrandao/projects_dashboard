@@ -6,6 +6,7 @@ import Home from './pages/Home'
 import ProjectDetail from './pages/ProjectDetail'
 import CategoryPage from './pages/CategoryPage'
 import About from './pages/About'
+import ConnectProPage from './pages/ConnectProPage'
 import NotFound from './pages/NotFound'
 
 function ScrollToTop() {
@@ -34,6 +35,7 @@ export default function App() {
           <Route path="/projects/:id" element={<ProjectDetail />} />
           <Route path="/category/:id" element={<CategoryPage />} />
           <Route path="/about" element={<About />} />
+          <Route path="/connectpro" element={<ConnectProPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

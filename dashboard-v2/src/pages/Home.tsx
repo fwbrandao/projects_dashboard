@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import Fuse from 'fuse.js'
 import Hero from '../components/Hero'
+import ConnectProFeatured from '../components/ConnectProFeatured'
 import SearchFilterBar from '../components/SearchFilterBar'
 import ProjectCard from '../components/ProjectCard'
 import {
@@ -76,6 +77,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      {isLanding && <ConnectProFeatured />}
       <section id="work" className="mx-auto max-w-page scroll-mt-20 px-5 pb-4 pt-8 sm:px-8 sm:pt-10">
         <h2 className="sr-only">Work</h2>
         <SearchFilterBar
