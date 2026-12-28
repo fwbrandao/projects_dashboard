@@ -17,7 +17,7 @@ export default function About() {
           src={portrait}
           alt="Fernando Brandao working at his desktop"
           width={1200}
-          height={1060}
+          height={1600}
           className="h-auto w-72 max-w-full shrink-0 rounded-2xl ring-2 ring-primary sm:w-96"
         />
         <div>

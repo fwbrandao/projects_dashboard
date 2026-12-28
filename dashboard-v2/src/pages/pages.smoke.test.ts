@@ -24,7 +24,7 @@ describe('page copy smoke', () => {
     assert.match(src, />Experience</)
     assert.match(src, /fwbPortrait\.jpg/)
     assert.match(src, /width=\{1200\}/)
-    assert.match(src, /height=\{1060\}/)
+    assert.match(src, /height=\{1600\}/)
     assert.match(src, /aria-hidden/)
     assert.doesNotMatch(src, /fwbAvatar/)
   })
