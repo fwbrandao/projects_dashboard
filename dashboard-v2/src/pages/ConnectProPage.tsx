@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import LiveBadge from '../components/LiveBadge'
 import ScreenshotFigure from '../components/ScreenshotFigure'
-import { detail, featured, gallery, liveUrl } from '../data/connectpro'
+import { connectproLogo, detail, featured, gallery, liveUrl } from '../data/connectpro'
 
 function LiveAppLink({
   className,
@@ -68,9 +68,20 @@ export default function ConnectProPage() {
         <div>
           <LiveBadge />
           <p className="eyebrow mt-4 text-primary">{detail.eyebrow}</p>
-          <h1 className="gradient-text mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-            {detail.title}
-          </h1>
+          <div className="mt-3 flex items-center gap-3">
+            <img
+              src={connectproLogo}
+              alt=""
+              aria-hidden="true"
+              width={40}
+              height={40}
+              decoding="async"
+              className="h-9 w-9 shrink-0 sm:h-10 sm:w-10"
+            />
+            <h1 className="gradient-text font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+              {detail.title}
+            </h1>
+          </div>
           <p className="mt-4 text-lg leading-relaxed text-muted">{detail.lead}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <LiveAppLink

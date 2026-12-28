@@ -135,4 +135,21 @@ describe('ConnectPro featured section and detail page', () => {
     assert.match(src, /aria-label="Close image"/)
     assert.match(src, /event\.target === event\.currentTarget|event\.target === dialog/)
   })
+
+  it('shows the official ConnectPro logo as decorative beside both ConnectPro headings', () => {
+    const data = readFileSync(join(srcRoot, 'data/connectpro.ts'), 'utf8')
+    const featured = readFileSync(join(srcRoot, 'components/ConnectProFeatured.tsx'), 'utf8')
+    const page = readFileSync(join(dir, 'ConnectProPage.tsx'), 'utf8')
+    assert.match(data, /import connectproLogo from '\.\.\/assets\/connectpro\/connectpro-logo\.svg'/)
+    for (const src of [featured, page]) {
+      assert.match(src, /src=\{connectproLogo\}/)
+      assert.match(src, /alt=""/)
+      assert.match(src, /aria-hidden="true"/)
+      assert.match(src, /width=\{40\}/)
+      assert.match(src, /height=\{40\}/)
+      assert.doesNotMatch(src, /alt="ConnectPro"/)
+    }
+    assert.ok(featured.indexOf('src={connectproLogo}') < featured.indexOf('id="connectpro-featured-title"'))
+    assert.ok(page.indexOf('src={connectproLogo}') < page.indexOf('{detail.title}'))
+  })
 })

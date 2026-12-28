@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { featured, liveUrl } from '../data/connectpro'
+import { connectproLogo, featured, liveUrl } from '../data/connectpro'
 import LiveBadge from './LiveBadge'
 
 function FeaturedCtas({ className }: { className: string }) {
@@ -72,12 +72,23 @@ export default function ConnectProFeatured() {
           <div>
             <LiveBadge />
             <p className="eyebrow mt-4 text-primary">{featured.eyebrow}</p>
-            <h2
-              id="connectpro-featured-title"
-              className="mt-3 font-display text-2xl font-extrabold tracking-tight text-text sm:text-3xl lg:text-4xl"
-            >
-              {featured.title}
-            </h2>
+            <div className="mt-3 flex items-center gap-3">
+              <img
+                src={connectproLogo}
+                alt=""
+                aria-hidden="true"
+                width={40}
+                height={40}
+                decoding="async"
+                className="h-9 w-9 shrink-0 sm:h-10 sm:w-10"
+              />
+              <h2
+                id="connectpro-featured-title"
+                className="font-display text-2xl font-extrabold tracking-tight text-text sm:text-3xl lg:text-4xl"
+              >
+                {featured.title}
+              </h2>
+            </div>
             <p className="mt-2 text-lg text-text">{featured.tagline}</p>
             <p className="mt-3 leading-relaxed text-muted">{featured.overview}</p>
             <ul className="mt-4 flex flex-wrap gap-2">

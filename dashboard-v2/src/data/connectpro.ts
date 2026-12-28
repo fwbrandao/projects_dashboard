@@ -1,6 +1,9 @@
 import pipeline from '../assets/connectpro/pipeline.png'
 import queue from '../assets/connectpro/queue.png'
 import inboxAiAssistant from '../assets/connectpro/inbox-ai-assistant.png'
+import connectproLogo from '../assets/connectpro/connectpro-logo.svg'
+
+export { connectproLogo }
 
 export const liveUrl = 'https://appconnectpro.app/home'
 
